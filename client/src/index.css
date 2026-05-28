@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+:root {
+  /* Color Palette */
+  --color-primary: #1b4332;       /* Deep Forest Green */
+  --color-primary-light: #2d6a4f; /* Emerald Green */
+  --color-primary-xlight: #e8f5e9;/* Soft Mint Green */
+  --color-stats: #40916c;         /* Bright Mint Green */
+  --color-accent: #d4a017;        /* Warm Marigold Gold */
+  --color-accent-hover: #e6a817;  /* Bright Gold */
+  --color-accent-tertiary: #c45c26; /* Terracotta Top Accent */
+  
+  --color-text-dark: #1f2937;     /* Soft slate charcoal */
+  --color-text-muted: #5e6c64;    /* Slate-green charcoal */
+  --color-bg-main: #fcfbf9;       /* Creamy Off-White Linen */
+  --color-bg-sec: #f3f0e8;        /* Soft Warm Grey/Taupe */
+  --color-white: #ffffff;
+  
+  /* Typography */
+  --font-serif: "Playfair Display", "Georgia", serif;
+  --font-sans: "Montserrat", "system-ui", -apple-system, sans-serif;
+  
+  /* Layout Metrics */
+  --max-width: 1200px;
+  --header-height: 80px;
+  --border-radius-sm: 6px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 24px;
+  
+  /* Styling Helpers */
+  --shadow-sm: 0 4px 6px -1px rgba(27, 67, 50, 0.05);
+  --shadow-md: 0 10px 15px -3px rgba(27, 67, 50, 0.08), 0 4px 6px -2px rgba(27, 67, 50, 0.03);
+  --shadow-lg: 0 20px 25px -5px rgba(27, 67, 50, 0.1), 0 10px 10px -5px rgba(27, 67, 50, 0.04);
+  --shadow-hover: 0 20px 35px rgba(27, 67, 50, 0.15);
+  
+  /* Transitions */
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-quick: all 0.2s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 20px);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text-dark);
+  background: var(--color-bg-main);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Selection & Scrollbars */
+::selection {
+  background-color: var(--color-primary-light);
+  color: var(--color-white);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd2ce;
+  border-radius: 999px;
+  border: 2px solid var(--color-bg-main);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-light);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-quick);
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Layout Utilities */
+.container {
+  width: min(100% - 2.5rem, var(--max-width));
+  margin-inline: auto;
+}
+
+.page-loading {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-style: italic;
+  text-align: center;
+  padding: 8rem 2rem;
+  color: var(--color-primary-light);
+}
+
+/* Headings Styling */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  color: var(--color-primary);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+/* Common Premium Button Utilities */
+.btn-primary {
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  background: var(--color-accent);
+  color: var(--color-primary);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
