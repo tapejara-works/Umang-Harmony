@@ -46,7 +46,7 @@
 
 .hero-content h1 {
   font-family: var(--font-serif);
-  font-size: clamp(2.35rem, 5.5vw, 4.2rem);
+  font-size: clamp(1.8rem, 5vw, 4.2rem);
   font-weight: 800;
   line-height: 1.15;
   margin-bottom: 1.5rem;
@@ -167,6 +167,14 @@
 }
 
 @media (max-width: 520px) {
+  .hero-content {
+    padding: 3rem 1.2rem 4rem;
+  }
+
+  .hero-badge {
+    margin-bottom: 1.2rem;
+  }
+
   .stats-grid {
     grid-template-columns: 1fr;
   }

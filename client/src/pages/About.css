@@ -565,26 +565,8 @@
     height: 280px;
     margin-inline: auto;
   }
-}
 
-@media (max-width: 768px) {
-  .about-hero {
-    height: 320px;
-  }
-  
-  .about-hero-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .about-section, .about-vision-mission, .about-model-section, .about-financial-literacy, .about-leadership {
-    padding: 4.5rem 0;
-  }
-
-  .about-image-wrapper::before {
-    inset: 10px -10px -10px 10px;
-  }
-
-  /* Stacked Fallback for Mobile 360 Support Model */
+  /* Stacked Fallback for Mobile 360 Support Model (Activated at 990px to prevent tablet overlays) */
   .wheel-container {
     width: 100%;
     aspect-ratio: auto;
@@ -637,5 +619,23 @@
   
   .wheel-center h4 {
     font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-hero {
+    height: 320px;
+  }
+  
+  .about-hero-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-section, .about-vision-mission, .about-model-section, .about-financial-literacy, .about-leadership {
+    padding: 4.5rem 0;
+  }
+
+  .about-image-wrapper::before {
+    inset: 10px -10px -10px 10px;
   }
 }

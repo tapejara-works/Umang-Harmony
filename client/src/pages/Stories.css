@@ -27,7 +27,7 @@
 /* Stories Grid & Cards */
 .stories-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
   gap: 2.5rem;
 }
 
@@ -866,6 +866,34 @@
   .suggestion-item-excerpt {
     font-size: 0.75rem;
   }
+
+  /* Detail page responsive refinements */
+  .story-detail-title {
+    font-size: clamp(1.75rem, 6vw, 2.4rem);
+    margin-bottom: 1rem;
+  }
+
+  .story-detail-lead {
+    font-size: 1rem;
+    padding-left: 1rem;
+  }
+
+  .story-detail-image-wrap {
+    margin-bottom: 2rem;
+  }
+
+  .story-detail-content p {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .story-detail-content p:first-of-type::first-letter {
+    font-size: 3rem;
+    line-height: 0.85;
+    margin-right: 0.5rem;
+    margin-top: 0.15rem;
+  }
 }
+
 
 
