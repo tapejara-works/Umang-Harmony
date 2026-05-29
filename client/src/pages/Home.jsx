@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api";
+import CountUp from "../components/CountUp";
 import "./Home.css";
 
 export default function Home() {
@@ -21,44 +22,48 @@ export default function Home() {
 
   return (
     <div className="home">
-      <section
-        className="hero"
-        style={{ backgroundImage: `url(${hero.image})` }}
-        aria-label="Hero Introduction"
-      >
-        <div className="hero-overlay" />
-        <div className="hero-content container">
-          <span className="hero-badge">{hero.badge}</span>
-          <h1>{hero.title}</h1>
-          <p className="hero-subtitle">{hero.subtitle}</p>
-          <div className="hero-actions">
-            <Link to="/get-involved" className="btn-primary">
-              Support Our Work
-            </Link>
-            <Link to="/about" className="btn-secondary">
-              Learn More
-            </Link>
+      <div className="home-top-fold">
+        <section
+          className="hero"
+          style={{ "--hero-bg": `url(${hero.image})` }}
+          aria-label="Hero Introduction"
+        >
+          <div className="hero-overlay" />
+          <div className="hero-content container">
+            <span className="hero-badge">{hero.badge}</span>
+            <h1>{hero.title}</h1>
+            <p className="hero-subtitle">{hero.subtitle}</p>
+            <div className="hero-actions">
+              <Link to="/get-involved" className="btn-primary">
+                Support Our Work
+              </Link>
+              <Link to="/about" className="btn-secondary">
+                Learn More
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="stats-bar" aria-label="Key Livelihood Statistics">
-        <div className="container">
-          <div className="stats-grid">
-            {stats.map((stat, i) => (
-              <div key={stat.label} className="stat-card">
-                <div className="stat-inner">
-                  <span className="stat-value">{stat.value}</span>
-                  <span className="stat-label">{stat.label}</span>
+        <section className="stats-bar" aria-label="Key Livelihood Statistics">
+          <div className="container">
+            <div className="stats-grid">
+              {stats.map((stat, i) => (
+                <div key={stat.label} className="stat-card">
+                  <div className="stat-inner">
+                    <span className="stat-value">
+                      <CountUp value={stat.value} />
+                    </span>
+                    <span className="stat-label">{stat.label}</span>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      <section className="presence-section container" aria-label="Who We Are">
-        <div className="presence-grid">
+      <section className="presence-section" aria-label="Who We Are">
+        <div className="container presence-grid">
           <div className="presence-content">
             <span className="section-badge">WHO WE ARE</span>
             <h2>A Livelihood-Focused Organisation</h2>
@@ -139,8 +144,8 @@ export default function Home() {
       </section>
 
       {/* Featured Impact Story Section */}
-      <section className="featured-story-section container" aria-label="Featured Impact Story">
-        <div className="featured-story-grid">
+      <section className="featured-story-section" aria-label="Featured Impact Story">
+        <div className="container featured-story-grid">
           <div className="featured-story-content">
             <span className="section-badge">IMPACT STORY</span>
             <h2>A step towards independence</h2>
