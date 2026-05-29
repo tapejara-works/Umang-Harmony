@@ -3,18 +3,39 @@ import { Link } from "react-router-dom";
 import { api } from "../api";
 import "./Stories.css";
 
+const categories = ["All", "Livelihood", "Financial Literacy", "Social Security", "Leadership"];
+
+const storyCategories = {
+  sita: "Livelihood",
+  rekha: "Financial Literacy",
+  sunita: "Social Security",
+  meera: "Leadership",
+  asha: "Financial Literacy",
+};
+
 export default function ImpactStories() {
   const [stories, setStories] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [activeCategory, setActiveCategory] = useState("All");
 
   useEffect(() => {
     api
       .getImpactStories()
       .then(setStories)
-      .finally(() => setLoading(false));
+      .finally(() => {
+        setLoading(false);
+        setTimeout(() => {
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }, 0);
+      });
   }, []);
 
   if (loading) return <p className="page-loading">Loading…</p>;
+
+  // Real-time local filtering of loaded stories
+  const filteredStories = activeCategory === "All"
+    ? stories
+    : stories.filter((story) => storyCategories[story.id] === activeCategory);
 
   return (
     <div className="impact-stories-page">
@@ -44,8 +65,22 @@ export default function ImpactStories() {
           <p>Real journeys of women building independent lives through our programs.</p>
         </header>
 
+        {/* Real-time Category Filtering Pills */}
+        <div className="filter-pills-container">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              className={`filter-pill ${activeCategory === cat ? "active" : ""}`}
+              onClick={() => setActiveCategory(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
         <div className="stories-list">
-          {stories.map((story) => (
+          {filteredStories.map((story) => (
             <article key={story.id} className="story-row">
               <div className="story-row-image">
                 <img src={story.image} alt={story.title} />

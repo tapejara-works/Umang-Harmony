@@ -1,17 +1,28 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { api } from "../api";
 import "./Stories.css";
 
 const narratives = {
+  "sitas-journey": [
+    "Growing up in a remote village in Satna, Sita had spent her entire adult life managing her home. While she took pride in caring for her family, the lack of financial autonomy always weighed on her. When she first heard about the Umang Harmony Welfare Society, she was hesitant. She had never earned a single rupee, and the idea of producing cotton wicks at a commercial scale seemed completely out of reach.",
+    "However, the supportive community environment at the local livelihood cluster changed her perspective. Sita underwent structured training, learning not only the technical aspects of high-quality wick making, but also safety and packaging standards. Within a few weeks, she was producing wicks consistently and received her first payment of ₹3,000.",
+    "The impact of this first earning was immediate and profound. Sita was able to purchase school supplies and new uniforms for her children without having to ask for household funds. 'For the first time, I felt like a contributing partner in my home,' Sita says with a proud smile. 'My voice is now heard, and I can actively participate in making decisions for our family's future.'"
+  ],
+  "rekha-bank-account": [
+    "Rekha, a resilient woman from the Maihar region, was no stranger to hard work. She had managed to earn small amounts of money through ad-hoc chores and local sales. However, she faced a hidden barrier: she had no safe place to store her earnings. Like many rural women, she did not have a bank account of her own, and her cash was often spent on immediate household pressures or managed by other family members.",
+    "Through Umang Harmony’s financial literacy sessions, Rekha learned about formal savings, safety in banking, and digital banking applications. With direct guidance and hand-holding from the field coordinators, Rekha visited a local bank branch and successfully opened her very first independent savings bank account.",
+    "Holding her passbook was a moment of pure empowerment. Today, she deposits her earnings from cotton wick production directly into her account, building a secure net for future emergencies. 'My money is now safe, and it is entirely under my control,' Rekha says. 'I am learning to save for my children's education, and for the first time, I feel secure about tomorrow.'"
+  ],
+  "sunita-government-support": [
+    "Sunita, a resident of Satna, lived in a household where every rupee mattered. While she worked hard, she was completely unaware of the social welfare and security schemes launched by the government that were designed to support families like hers. Information barriers and complex administrative procedures had kept her and her neighbors locked out of valuable support systems.",
+    "Umang Harmony Welfare Society acted as the crucial bridge she needed. During a village community camp, the team educated Sunita about the Ladli Behna Yojana—a state initiative providing financial assistance to women. The team helped her compile her documentation, complete her e-KYC, and navigate the bank linking process.",
+    "Today, Sunita successfully receives ₹1,500 monthly directly into her linked bank account. This consistent support has relieved her family of immediate cash-flow stresses, enabling them to afford nutritious food and set aside small savings. 'Government schemes always seemed like something meant for others,' Sunita reflects. 'Umang showed me that I have rights and that these benefits belong to me. It has given my family a solid foundation.'"
+  ],
   "meera-cluster-lead": [
     "Meera joined the Umang Harmony Welfare Society livelihood cluster two years ago as a quiet homemaker who had never worked outside her home. The prospect of stitching garments for commercial orders seemed daunting. Through patient mentorship and hands-on skill training, she mastered the craft.",
     "Today, she is not only earning a stable income, but she has also risen to the role of Cluster Lead in her village in the Satna district. In her leadership role, Meera coordinates orders, ensures quality control, and runs training sessions for twelve new cluster members.",
     "Her transformation from a hesitant homemaker to an influential community leader has inspired her whole village. 'I used to be afraid of speaking to strangers,' Meera says. 'Now, I manage logistics, discuss orders with corporate clients, and guide other women on their paths to self-reliance.'"
-  ],
-  "sunita-first-paycheck": [
-    "At age 42, Sunita received her very first paycheck of ₹3,200. Growing up in a rural household where women were traditionally confined to domestic chores, financial independence had always felt like an impossible dream.",
-    "After completing the intensive stitching program at our livelihood cluster, she started crafting home decor items. Receiving that first envelope of money was a deeply emotional moment. 'For the first time in my life, I felt like my skills had value, and that my labor belonged to me,' she shares with teary eyes.",
-    "Today, Sunita contributes regularly to her children's high school fees and has purchased a sewing machine of her own. She represents a new generation of rural women who are proving that it is never too late to learn, earn, and lead."
   ],
   "asha-savings": [
     "Asha’s turning point came when she attended her first financial literacy session organized by Umang Harmony. While she had begun earning a modest livelihood, she initially had no control or visibility over where her earnings went.",
@@ -40,22 +51,24 @@ export default function StoryDetail({ type }) {
   const [item, setItem] = useState(null);
   const [loading, setLoading] = useState(true);
   const basePath = type === "highlight" ? "/highlights" : "/impact-stories";
-  const apiPath =
-    type === "highlight"
-      ? `/api/highlights/${slug}`
-      : `/api/impact-stories/${slug}`;
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-    fetch(apiPath)
-      .then((res) => {
-        if (!res.ok) throw new Error("Not found");
-        return res.json();
-      })
+    const fetchCall =
+      type === "highlight"
+        ? api.getHighlight(slug)
+        : api.getImpactStory(slug);
+
+    fetchCall
       .then(setItem)
       .catch(() => setItem(null))
-      .finally(() => setLoading(false));
-  }, [apiPath, slug]);
+      .finally(() => {
+        setLoading(false);
+        // Force instant scroll to top after the state updates and DOM resolves
+        setTimeout(() => {
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }, 0);
+      });
+  }, [type, slug]);
 
   if (loading) return <p className="page-loading">Loading…</p>;
   if (!item)

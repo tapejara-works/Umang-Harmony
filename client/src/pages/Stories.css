@@ -895,5 +895,64 @@
   }
 }
 
+/* Real-Time Filter Pills */
+.filter-pills-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin: 0 auto 3.5rem;
+  max-width: 800px;
+}
+
+.filter-pill {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  background: var(--color-white);
+  color: var(--color-text-muted);
+  border: 1px solid rgba(27, 67, 50, 0.1);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
+}
+
+.filter-pill:hover {
+  border-color: var(--color-primary-light);
+  color: var(--color-primary-light);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.filter-pill.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme='dark'] .filter-pill {
+  background: var(--color-white); /* which is slate-green in dark mode */
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-text-muted);
+}
+
+[data-theme='dark'] .filter-pill:hover {
+  border-color: var(--color-primary-light);
+  color: var(--color-text-dark);
+}
+
+[data-theme='dark'] .filter-pill.active {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary-light);
+  color: var(--color-bg-main);
+}
+
 
 

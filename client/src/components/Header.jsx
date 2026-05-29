@@ -16,6 +16,20 @@ export default function Header() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const location = useLocation();
 
+  // Theme Toggle state
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem("theme") || "light";
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  };
+
   // Close the menu when path changes
   useEffect(() => {
     setIsMenuOpen(false);
@@ -39,7 +53,6 @@ export default function Header() {
       <div className="container header-inner">
         <Link to="/" className="header-logo" aria-label="Umang Harmony Home">
           <Logo />
-          <span className="logo-text">UMANG HARMONY</span>
         </Link>
         
         <div className={`header-nav-container ${isMenuOpen ? "is-open" : ""}`}>
@@ -99,11 +112,48 @@ export default function Header() {
           <Link to="/get-involved#partner" className="btn-partner-mobile">
             Partner With Us
           </Link>
+          {/* Mobile Theme Toggle Button */}
+          <button 
+            type="button" 
+            className="btn-theme-mobile" 
+            onClick={toggleTheme}
+            aria-label={theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}
+          >
+            {theme === "light" ? "🌙 Dark Theme" : "☀️ Light Theme"}
+          </button>
         </div>
 
-        <Link to="/get-involved#partner" className="btn-partner">
-          Partner With Us
-        </Link>
+        <div className="header-actions-group">
+          {/* Desktop Theme Toggle Button */}
+          <button 
+            type="button" 
+            className="theme-toggle-btn" 
+            onClick={toggleTheme}
+            aria-label={theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}
+          >
+            {theme === "light" ? (
+              <svg viewBox="0 0 24 24" className="theme-toggle-icon" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" className="theme-toggle-icon" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+              </svg>
+            )}
+          </button>
+
+          <Link to="/get-involved#partner" className="btn-partner">
+            Partner With Us
+          </Link>
+        </div>
 
         <button
           type="button"

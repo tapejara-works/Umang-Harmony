@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import ScrollToTop from "./components/ScrollToTop";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -10,16 +11,19 @@ import "./App.css";
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="about" element={<About />} />
-        <Route path="impact-stories" element={<ImpactStories />} />
-        <Route path="impact-stories/:slug" element={<StoryDetail type="story" />} />
-        <Route path="highlights" element={<Highlights />} />
-        <Route path="highlights/:slug" element={<StoryDetail type="highlight" />} />
-        <Route path="get-involved" element={<GetInvolved />} />
-      </Route>
-    </Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="about" element={<About />} />
+          <Route path="impact-stories" element={<ImpactStories />} />
+          <Route path="impact-stories/:slug" element={<StoryDetail type="story" />} />
+          <Route path="highlights" element={<Highlights />} />
+          <Route path="highlights/:slug" element={<StoryDetail type="highlight" />} />
+          <Route path="get-involved" element={<GetInvolved />} />
+        </Route>
+      </Routes>
+    </>
   );
 }

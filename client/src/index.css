@@ -38,6 +38,24 @@
   --transition-quick: all 0.2s ease;
 }
 
+[data-theme='dark'] {
+  --color-bg-main: #0c1812;       /* Deep Forest Obsidian */
+  --color-bg-sec: #12251b;        /* Deep Mint-Slate Green */
+  --color-text-dark: #f0f7f3;     /* Pale Mint Off-White */
+  --color-text-muted: #a3b899;    /* Muted Sage Green */
+  --color-white: #172c21;         /* Deep Slate-Green Card Background */
+  --color-primary-xlight: #162f23;/* Dark Mint Green Accent */
+  
+  --color-primary: #f0f7f3;       /* Swap primary text to off-white */
+  --color-primary-light: #52b788; /* Brighten Emerald Green for high dark contrast */
+  
+  /* Styling Helpers Overrides */
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 25px 45px rgba(0, 0, 0, 0.6);
+}
+
 *,
 *::before,
 *::after {
@@ -132,7 +150,7 @@ h1, h2, h3, h4, h5, h6 {
   display: inline-block;
   padding: 0.9rem 2rem;
   background: var(--color-accent);
-  color: var(--color-primary);
+  color: #1b4332; /* Static deep forest green for excellent accessibility contrast on gold */
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 0.85rem;

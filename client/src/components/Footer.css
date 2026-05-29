@@ -119,3 +119,33 @@
   }
 }
 
+/* Forest Dark Mode Footer Overrides */
+[data-theme='dark'] .footer {
+  background: #08110c; /* Deep forest-obsidian black for solid dark footer */
+  border-top-color: var(--color-accent);
+}
+
+[data-theme='dark'] .footer-name {
+  color: #f0f7f3;
+}
+
+[data-theme='dark'] .footer-tagline {
+  color: rgba(240, 247, 243, 0.7);
+}
+
+[data-theme='dark'] .footer-links a,
+[data-theme='dark'] .footer-contact p,
+[data-theme='dark'] .footer-contact a {
+  color: rgba(240, 247, 243, 0.85);
+}
+
+[data-theme='dark'] .footer-links a:hover,
+[data-theme='dark'] .footer-contact a:hover {
+  color: var(--color-accent-hover);
+}
+
+[data-theme='dark'] .footer-bottom {
+  border-top-color: rgba(255, 255, 255, 0.05);
+  color: rgba(240, 247, 243, 0.55);
+}
+

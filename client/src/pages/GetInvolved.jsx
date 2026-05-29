@@ -52,13 +52,24 @@ export default function GetInvolved() {
     message: "",
   });
   const [submitStatus, setSubmitStatus] = useState(null);
+  
+  // Donation Modal state
+  const [isDonationModalOpen, setIsDonationModalOpen] = useState(false);
+  const [isCopied, setIsCopied] = useState({ account: false, ifsc: false });
 
   useEffect(() => {
     api
       .getGetInvolved()
       .then(setCards)
-      .finally(() => setLoading(false));
-  }, []);
+      .finally(() => {
+        setLoading(false);
+        if (!location.hash) {
+          setTimeout(() => {
+            window.scrollTo({ top: 0, behavior: "instant" });
+          }, 0);
+        }
+      });
+  }, [location.hash]);
 
   useEffect(() => {
     if (!loading && location.hash === "#partner") {
@@ -69,6 +80,45 @@ export default function GetInvolved() {
     }
   }, [location, loading]);
 
+  // Lock scroll when donation modal is open
+  useEffect(() => {
+    if (isDonationModalOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isDonationModalOpen]);
+
+  const handleCtaClick = (cardId) => {
+    if (cardId === "donation") {
+      setIsDonationModalOpen(true);
+      return;
+    }
+
+    const partnerSection = document.getElementById("partner");
+    if (partnerSection) {
+      partnerSection.scrollIntoView({ behavior: "smooth" });
+    }
+
+    if (cardId === "volunteer") {
+      setForm((f) => ({
+        ...f,
+        message: "I am interested in volunteering with Umang Harmony. I would like to contribute my skills in financial literacy, marketing, and design. Please let me know how I can get involved!"
+      }));
+      const nameInput = document.getElementById("partner-name");
+      if (nameInput) setTimeout(() => nameInput.focus(), 800);
+    } else if (cardId === "corporate") {
+      setForm((f) => ({
+        ...f,
+        message: "We would like to partner with Umang Harmony Welfare Society as part of our Corporate Social Responsibility (CSR) initiatives to scale women-led livelihood clusters. Let's discuss details."
+      }));
+      const orgInput = document.getElementById("partner-org");
+      if (orgInput) setTimeout(() => orgInput.focus(), 800);
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -99,7 +149,11 @@ export default function GetInvolved() {
               </div>
               <h2>{card.title}</h2>
               <p>{card.description}</p>
-              <button type="button" className="btn-cta">
+              <button 
+                type="button" 
+                className="btn-cta"
+                onClick={() => handleCtaClick(card.id)}
+              >
                 {card.cta}
               </button>
             </article>
@@ -119,6 +173,7 @@ export default function GetInvolved() {
               <label>
                 Name *
                 <input
+                  id="partner-name"
                   required
                   value={form.name}
                   onChange={(e) =>
@@ -141,6 +196,7 @@ export default function GetInvolved() {
             <label>
               Organization
               <input
+                id="partner-org"
                 value={form.organization}
                 onChange={(e) =>
                   setForm((f) => ({ ...f, organization: e.target.value }))
@@ -174,6 +230,112 @@ export default function GetInvolved() {
           </form>
         </div>
       </section>
+
+      {/* Premium Donations Modal */}
+      {isDonationModalOpen && (
+        <div className="donation-modal-overlay" onClick={() => setIsDonationModalOpen(false)}>
+          <div className="donation-modal" onClick={(e) => e.stopPropagation()}>
+            <button 
+              className="modal-close" 
+              onClick={() => setIsDonationModalOpen(false)}
+              aria-label="Close modal"
+            >
+              &times;
+            </button>
+            <div className="modal-header">
+              <span className="section-badge">SUPPORT OUR MISSION</span>
+              <h2>Support Umang Harmony</h2>
+              <p>Every single contribution enables a rural woman in Satna to earn her first income and live with dignity.</p>
+            </div>
+            
+            <div className="modal-content">
+              <div className="bank-details-box">
+                <h3>Direct Bank Transfer (NEFT/IMPS)</h3>
+                <div className="detail-row">
+                  <span className="detail-label">ACCOUNT NAME</span>
+                  <span className="detail-value font-heavy">Umang Harmony Welfare Society</span>
+                </div>
+                <div className="detail-row">
+                  <span className="detail-label">BANK NAME</span>
+                  <span className="detail-value">State Bank of India (SBI)</span>
+                </div>
+                <div className="detail-row">
+                  <span className="detail-label">ACCOUNT NUMBER</span>
+                  <div className="detail-copy-wrap">
+                    <span className="detail-value text-mono">39201920192</span>
+                    <button 
+                      type="button" 
+                      className={`copy-btn ${isCopied.account ? "copied" : ""}`}
+                      onClick={() => {
+                        navigator.clipboard.writeText("39201920192");
+                        setIsCopied(c => ({ ...c, account: true }));
+                        setTimeout(() => setIsCopied(c => ({ ...c, account: false })), 2000);
+                      }}
+                    >
+                      {isCopied.account ? "Copied!" : "Copy"}
+                    </button>
+                  </div>
+                </div>
+                <div className="detail-row">
+                  <span className="detail-label">IFSC CODE</span>
+                  <div className="detail-copy-wrap">
+                    <span className="detail-value text-mono">SBIN0001234</span>
+                    <button 
+                      type="button" 
+                      className={`copy-btn ${isCopied.ifsc ? "copied" : ""}`}
+                      onClick={() => {
+                        navigator.clipboard.writeText("SBIN0001234");
+                        setIsCopied(c => ({ ...c, ifsc: true }));
+                        setTimeout(() => setIsCopied(c => ({ ...c, ifsc: false })), 2000);
+                      }}
+                    >
+                      {isCopied.ifsc ? "Copied!" : "Copy"}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="upi-details-box">
+                <h3>UPI Quick Transfer</h3>
+                <div className="upi-qr-placeholder">
+                  <div className="qr-box-mock">
+                    <svg viewBox="0 0 100 100" className="mock-qr-svg">
+                      <rect x="10" y="10" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="4" />
+                      <rect x="15" y="15" width="10" height="10" fill="currentColor" />
+                      <rect x="70" y="10" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="4" />
+                      <rect x="75" y="15" width="10" height="10" fill="currentColor" />
+                      <rect x="10" y="70" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="4" />
+                      <rect x="15" y="75" width="10" height="10" fill="currentColor" />
+                      <rect x="40" y="20" width="6" height="12" fill="currentColor" />
+                      <rect x="50" y="15" width="8" height="6" fill="currentColor" />
+                      <rect x="42" y="38" width="12" height="6" fill="currentColor" />
+                      <rect x="25" y="45" width="6" height="18" fill="currentColor" />
+                      <rect x="55" y="55" width="20" height="6" fill="currentColor" />
+                      <rect x="65" y="45" width="6" height="20" fill="currentColor" />
+                      <rect x="45" y="75" width="18" height="6" fill="currentColor" />
+                      <rect x="75" y="75" width="10" height="10" fill="currentColor" />
+                    </svg>
+                    <span className="qr-scan-label">Scan QR to Pay</span>
+                  </div>
+                </div>
+                <div className="upi-id-wrap">
+                  <span className="upi-label">UPI ID:</span>
+                  <span className="upi-value text-mono">umangharmony@sbi</span>
+                </div>
+              </div>
+            </div>
+            
+            <div className="modal-footer">
+              <p className="donation-note">
+                * All donations are tax-deductible under Section 80G of the Income Tax Act. A receipt will be sent to your registered email address once the transfer is verified.
+              </p>
+              <button className="btn-modal-done" onClick={() => setIsDonationModalOpen(false)}>
+                I have made a contribution
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

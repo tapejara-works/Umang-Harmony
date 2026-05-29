@@ -18,7 +18,12 @@ export default function Highlights() {
         setStories(storiesData);
       })
       .catch((err) => console.error("Error loading initiatives:", err))
-      .finally(() => setLoading(false));
+      .finally(() => {
+        setLoading(false);
+        setTimeout(() => {
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }, 0);
+      });
   }, []);
 
   // Handle outside clicks to close the suggestion dropdown
@@ -190,7 +195,7 @@ export default function Highlights() {
         <div className="highlights-hero-overlay" />
         
         <div className="highlights-hero-content">
-          <h1>Our-Works</h1>
+          <h1>Our Work &amp; Updates</h1>
           
           {/* Functional Search Bar */}
           <div 

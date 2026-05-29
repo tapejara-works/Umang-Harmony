@@ -668,6 +668,12 @@
   scroll-snap-stop: normal;
 }
 
+/* Forest Dark Mode Home overrides */
+[data-theme='dark'] .map-frame img {
+  background: transparent;
+  filter: invert(0.88) hue-rotate(110deg) brightness(0.85) contrast(1.25);
+}
+
 
 
 

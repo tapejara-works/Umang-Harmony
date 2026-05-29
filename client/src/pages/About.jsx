@@ -1,9 +1,20 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import "./About.css";
 
 export default function About() {
   const location = useLocation();
+  const [activePhilosophy, setActivePhilosophy] = useState({
+    jitendra: false,
+    tanya: false,
+  });
+
+  const togglePhilosophy = (leader) => {
+    setActivePhilosophy((prev) => ({
+      ...prev,
+      [leader]: !prev[leader],
+    }));
+  };
 
   useEffect(() => {
     if (location.hash === "#leadership") {
@@ -14,7 +25,7 @@ export default function About() {
         }, 150);
       }
     } else {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
   }, [location]);
 
@@ -172,7 +183,9 @@ export default function About() {
           {/* Leader 1 */}
           <div className="leader-card">
             <div className="leader-image-wrapper">
-              <img src="/images/jitendra.png" alt="Jitendra Kumar Jain" className="leader-image" />
+              <div className="leader-image-frame">
+                <img src="/images/jitendra.png" alt="Jitendra Kumar Jain" className="leader-image" />
+              </div>
             </div>
             <div className="leader-info">
               <h2>Jitendra Kumar Jain</h2>
@@ -183,13 +196,28 @@ export default function About() {
               <p>
                 With a strong belief in long-term, sustainable change, he envisioned initiatives focused on women’s empowerment, financial inclusion, and community development—an outlook that laid the foundation for Umang’s journey.
               </p>
+              <button 
+                type="button" 
+                className={`btn-philosophy-toggle ${activePhilosophy.jitendra ? "active" : ""}`}
+                onClick={() => togglePhilosophy("jitendra")}
+              >
+                {activePhilosophy.jitendra ? "Hide Philosophy" : "Founder's Philosophy"}
+              </button>
+              
+              <div className={`philosophy-card ${activePhilosophy.jitendra ? "open" : ""}`}>
+                <blockquote className="philosophy-quote">
+                  "Sustainable community growth is only possible when we enable the individual household to stand on its own feet. A woman's independence is the foundation of structural social change."
+                </blockquote>
+              </div>
             </div>
           </div>
 
           {/* Leader 2 */}
           <div className="leader-card">
             <div className="leader-image-wrapper">
-              <img src="/images/tanya.png" alt="Tanya Agarwal" className="leader-image" />
+              <div className="leader-image-frame">
+                <img src="/images/tanya.png" alt="Tanya Agarwal" className="leader-image" />
+              </div>
             </div>
             <div className="leader-info">
               <h2>Tanya Agarwal</h2>
@@ -200,6 +228,19 @@ export default function About() {
               <p>
                 This led her to establish Umang, with a focus on enabling sustainable livelihood opportunities for rural women from underserved communities.
               </p>
+              <button 
+                type="button" 
+                className={`btn-philosophy-toggle ${activePhilosophy.tanya ? "active" : ""}`}
+                onClick={() => togglePhilosophy("tanya")}
+              >
+                {activePhilosophy.tanya ? "Hide Philosophy" : "Founder's Philosophy"}
+              </button>
+              
+              <div className={`philosophy-card ${activePhilosophy.tanya ? "open" : ""}`}>
+                <blockquote className="philosophy-quote">
+                  "Livelihood training is not just about producing goods; it's about shifting the internal sense of worth and agency. When a woman manages her first banking ledger, a revolution begins."
+                </blockquote>
+              </div>
             </div>
           </div>
         </div>

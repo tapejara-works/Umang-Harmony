@@ -491,9 +491,31 @@
 .leader-image-wrapper {
   width: 100%;
   height: 280px;
+  overflow: visible;
+  position: relative;
+  z-index: 2;
+}
+
+/* Beautiful offset border background */
+.leader-image-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 12px -12px -12px 12px;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--border-radius-md);
+  z-index: -1;
+  transition: var(--transition-smooth);
+}
+
+.leader-image-frame {
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   border-radius: var(--border-radius-md);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(27, 67, 50, 0.05);
+  background: var(--color-bg-sec);
+  transition: var(--transition-smooth);
 }
 
 .leader-image {
@@ -503,8 +525,79 @@
   transition: var(--transition-smooth);
 }
 
+.leader-card:hover .leader-image-wrapper::before {
+  transform: translate(-6px, 6px);
+  border-color: var(--color-primary-light);
+}
+
+.leader-card:hover .leader-image-frame {
+  transform: translate(6px, -6px);
+  box-shadow: var(--shadow-hover);
+}
+
 .leader-card:hover .leader-image {
-  transform: scale(1.03);
+  transform: scale(1.06);
+}
+
+/* Philosophy Toggle Button styling */
+.btn-philosophy-toggle {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.4rem;
+  border: 1.5px solid var(--color-accent);
+  color: var(--color-primary);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--border-radius-sm);
+  background: transparent;
+  transition: var(--transition-smooth);
+  margin-top: 1rem;
+}
+
+.btn-philosophy-toggle:hover {
+  background: var(--color-accent);
+  color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-philosophy-toggle.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* Philosophy Expandable Quote Box */
+.philosophy-card {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: 0;
+}
+
+.philosophy-card.open {
+  max-height: 250px;
+  opacity: 1;
+  margin-top: 1.5rem;
+}
+
+.philosophy-quote {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--color-accent-tertiary);
+  border-left: 3px solid var(--color-accent);
+  padding: 0.5rem 0.5rem 0.5rem 1.4rem;
+  background: var(--color-primary-xlight);
+  border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
 }
 
 .leader-info {
