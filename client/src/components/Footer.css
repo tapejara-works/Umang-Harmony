@@ -3,7 +3,6 @@
   color: var(--color-white);
   margin-top: auto;
   border-top: 4px solid var(--color-accent);
-  scroll-snap-align: end;
 }
 
 .footer-grid {
