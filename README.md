@@ -1,45 +1,47 @@
 # Umang Harmony Welfare Society Website
 
-React frontend + Node.js (Express) API for the Umang Harmony Welfare Society nonprofit site.
+A single-page static React application for the Umang Harmony Welfare Society, a nonprofit focused on women's empowerment, financial literacy, and sustainable livelihoods in Satna, Madhya Pradesh.
 
-## Stack
+## Project Architecture
 
-- **Client:** React 19, Vite, React Router
-- **Server:** Node.js, Express
+This application is built as a self-contained, serverless static website:
+- **Frontend:** React 19 (Vite) with React Router 7.
+- **Content:** Centralized in [src/data/content.js](file:///home/sabari/Documents/peresonnel_projects/umang/UMANG/src/data/content.js).
+- **API Client:** Defined in [src/api.js](file:///home/sabari/Documents/peresonnel_projects/umang/UMANG/src/api.js) which loads from the static content file and resolves local Promises directly, enabling realistic loading animations without the need to run or host an API server.
 
-## Setup
+## Getting Started
+
+### Prerequisites
+
+- Node.js (Latest LTS recommended)
+- npm
+
+### Installation
+
+Install all dependencies:
 
 ```bash
-npm run install:all
+npm install
 ```
 
-## Development
+### Development
 
-Run both API and frontend (API on port 5000, UI on port 3000):
+Start the Vite development server on port 3000:
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000) to view the application in the browser.
 
-## Production
+### Production
 
-```bash
-npm run build
-npm start
-```
-
-The server serves the built React app from `client/dist`.
-
-## Pages
-
-| Route | Description |
-|-------|-------------|
-| `/` | Home — hero, impact stats |
-| `/about` | About — financial literacy focus |
-| `/impact-stories` | Impact story cards |
-| `/highlights` | Blog-style highlights list |
-| `/get-involved` | Volunteer, CSR, donation cards + partner form |
-
-Content is managed in `server/src/data/content.js` and exposed via REST under `/api/*`.
+1. Build the production static bundle:
+   ```bash
+   npm run build
+   ```
+2. Preview the built assets locally:
+   ```bash
+   npm run preview
+   ```
+The build artifacts are output to `dist/` and can be hosted statically on platforms like Vercel, Netlify, or GitHub Pages.

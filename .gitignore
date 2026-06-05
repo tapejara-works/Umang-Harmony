@@ -4,8 +4,8 @@ node_modules/
 .pnp.js
 
 # Production
-client/dist/
-server/dist/
+dist/
+dist-ssr/
 
 # Logs
 *.log

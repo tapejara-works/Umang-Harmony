@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap placeholder (update the domain if you generate a sitemap later)
+Sitemap: https://umangharmony.org/sitemap.xml
