@@ -672,16 +672,11 @@
     padding: 4rem 0 5rem;
   }
 }
-
-/* Scroll Snapping Alignments */
-.home-top-fold,
-.presence-section,
-.programmes-section,
-.featured-story-section {
-  scroll-snap-align: start;
-  scroll-snap-stop: normal;
+/* Forest Dark Mode Home overrides */
+[data-theme='dark'] .map-frame img {
+  background: transparent;
+  filter: invert(0.88) hue-rotate(110deg) brightness(0.85) contrast(1.25);
 }
-
 
 
 
