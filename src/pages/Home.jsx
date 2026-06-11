@@ -97,10 +97,10 @@ export default function Home() {
           <div className="programmes-grid">
             <article className="programme-card">
               <div className="programme-card-image-wrap">
-                <img src="/images/wicks-making.jpg" alt="Sustainable Livelihoods" />
+                <img src="/images/wicks-making.jpg" alt="Creating Independence Through Skill Development" />
               </div>
               <div className="programme-card-body">
-                <h3>Sustainable Livelihoods</h3>
+                <h3>Creating Independence Through Skill Development</h3>
                 <p>We provide hands-on training in cotton wick production, enabling women to transition from household dependency to becoming active breadwinners.</p>
                 <Link to="/highlights/the-price-of-autonomy" className="read-case-story">
                   Read Case Story &rarr;
@@ -110,10 +110,10 @@ export default function Home() {
 
             <article className="programme-card">
               <div className="programme-card-image-wrap">
-                <img src="/images/calendars.jpg" alt="Financial Literacy & Autonomy" />
+                <img src="/images/calendars.jpg" alt="Building Security Through Financial Identity" />
               </div>
               <div className="programme-card-body">
-                <h3>Financial Literacy & Autonomy</h3>
+                <h3>Building Security Through Financial Identity</h3>
                 <p>From opening first-time bank accounts to mastering personal budgeting, we ensure women have the tools to manage and grow their earnings.</p>
                 <Link to="/highlights/collaboration-living-my-promise" className="read-case-story">
                   Read Case Story &rarr;
@@ -123,10 +123,10 @@ export default function Home() {
 
             <article className="programme-card">
               <div className="programme-card-image-wrap">
-                <img src="/images/womens-day.png" alt="Social Security Linkages" />
+                <img src="/images/womens-day.png" alt="Bridging the Gap to Government Support" />
               </div>
               <div className="programme-card-body">
-                <h3>Social Security Linkages</h3>
+                <h3>Bridging the Gap to Government Support</h3>
                 <p>We act as a bridge between rural communities and social security, ensuring women are aware of and can access the government schemes they are entitled to.</p>
                 <Link to="/highlights/international-womens-day" className="read-case-story">
                   Read Case Story &rarr;
@@ -161,16 +161,8 @@ export default function Home() {
             </p>
 
             <Link to="/impact-stories" className="btn-discover-stories">
-              discover more stories
+              Discover More Stories
             </Link>
-          </div>
-          
-          <div className="featured-story-visual">
-            <img 
-              src="/images/impact-story-silhouette.png" 
-              alt="Artistic silhouette profile of Meena filled with photos of rural women working" 
-              loading="lazy"
-            />
           </div>
         </div>
       </section>

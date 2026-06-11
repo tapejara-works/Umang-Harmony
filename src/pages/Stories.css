@@ -1121,5 +1121,40 @@
   color: var(--color-primary-light);
 }
 
+/* Search input and dropdown suggestion list dark mode overrides */
+[data-theme='dark'] .search-input {
+  color: var(--color-text-dark);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+[data-theme='dark'] .search-dropdown-overlay {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] .search-suggestion-item {
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme='dark'] .suggestion-item-excerpt {
+  color: var(--color-text-muted);
+}
+
+[data-theme='dark'] .search-clear-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-text-dark);
+}
+
+[data-theme='dark'] .search-suggestion-item:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme='dark'] .search-highlight {
+  color: var(--color-accent);
+}
+
 
 

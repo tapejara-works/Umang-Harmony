@@ -137,3 +137,13 @@ export const footer = {
   email: "umangharmonysociety@gmail.com",
   phone: "📞 +91 9131563186",
 };
+
+export const boardMembers = [
+  "Vijay Gupta",
+  "Pradeep Saxena",
+  "Preeti Agrawal",
+  "Leena Jain",
+  "Mansi Tejwani",
+  "Varun Jain",
+];
+

@@ -35,11 +35,14 @@ export default function About() {
             <p>
               However, traditional employment often requires leaving the home—an impossibility for many due to household responsibilities and cultural constraints.
             </p>
+            <p>
+              In such a scenario, we empower these women through livelihood opportunities, financial literacy, access to banking services, and government entitlements—helping them achieve economic independence, confidence, and long-term well-being.
+            </p>
           </div>
           <div className="about-image-wrapper">
             <img 
-              src="/images/four-women.png" 
-              alt="Rural Indian women sitting together outside, sharing a happy moment" 
+              src="/images/Why we exist picture.jpg" 
+              alt="Rural women participating in a community meet and livelihood program" 
               className="about-rounded-image"
             />
           </div>
@@ -50,19 +53,17 @@ export default function About() {
       <section className="about-vision-mission">
         <div className="container vision-mission-grid">
           <div className="vision-card">
-            <span className="section-badge">VISION</span>
-            <h2>Our Vision for the Future</h2>
+            <h2>Vision</h2>
             <p>
               Over the next five years, Umang Harmony aims to reach over <strong>5,000 women</strong>, expanding its work across multiple districts and states, and deepening its presence across rural communities. We envision building a strong grassroots ecosystem where women have access to opportunities, knowledge, and support systems that enable them to lead independent and informed lives.
             </p>
             <blockquote className="vision-quote">
-              "When women earn, families prosper. When women lead, communities transform."
+              "When women earn, families prosper.<br />When women lead, communities transform."
             </blockquote>
           </div>
           
           <div className="mission-card">
-            <span className="section-badge">MISSION</span>
-            <h2>Our Mission</h2>
+            <h2>Mission</h2>
             <p>
               Our mission is to enable rural women to build independent and informed lives by expanding access to livelihood opportunities, strengthening financial awareness, and improving access to government schemes and essential services.
             </p>
@@ -80,46 +81,13 @@ export default function About() {
           </p>
         </div>
 
-        {/* CSS-based Circular Wheel */}
-        <div className="wheel-outer-wrapper">
-          <div className="wheel-container">
-            <div className="wheel-grid">
-              <div className="quadrant quadrant--tl">
-                <div className="quadrant-content">
-                  <h3>Community-Led Design</h3>
-                  <p>Grounded in local realities through continuous engagement with women and communities.</p>
-                </div>
-              </div>
-              
-              <div className="quadrant quadrant--tr">
-                <div className="quadrant-content">
-                  <h3>Collective Strength</h3>
-                  <p>Building peer groups that foster shared learning, support and accountability.</p>
-                </div>
-              </div>
-              
-              <div className="quadrant quadrant--bl">
-                <div className="quadrant-content">
-                  <h3>Market Linkages</h3>
-                  <p>Ensuring consistent income with direct market connections and reduced dependency on intermediaries.</p>
-                </div>
-              </div>
-              
-              <div className="quadrant quadrant--br">
-                <div className="quadrant-content">
-                  <h3>Skills & Ongoing Support</h3>
-                  <p>Providing hands-on training, quality inputs, and regular on-ground mentoring.</p>
-                </div>
-              </div>
-            </div>
-            
-            <div className="wheel-center">
-              <div className="wheel-center-inner">
-                <span className="center-subtitle">OUR APPROACH</span>
-                <h4>The 360° Support Model</h4>
-              </div>
-            </div>
-          </div>
+        {/* 360° Support Model Image */}
+        <div className="model-image-wrapper">
+          <img 
+            src="/images/360 support.png" 
+            alt="The 360° Support Model: Community-Led Design, Collective Strength, Market Linkages, Skills & Ongoing Support" 
+            className="model-image"
+          />
         </div>
       </section>
 
@@ -139,8 +107,8 @@ export default function About() {
             </div>
             <div className="about-image-wrapper">
               <img 
-                src="/images/financial-literacy.png" 
-                alt="Illustration of rural financial literacy classroom" 
+                src="/images/Beyond generating incomes.jpg" 
+                alt="Rural financial literacy session showing women participating and learning" 
                 className="about-illustration-image"
               />
             </div>
