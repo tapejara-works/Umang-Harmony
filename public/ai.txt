@@ -1,0 +1,5 @@
+# ai.txt - Declaring training preferences for AI systems
+# For more information, visit https://spawning.ai
+
+User-agent: *
+Disallow: /

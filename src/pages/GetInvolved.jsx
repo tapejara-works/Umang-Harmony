@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { api } from "../api";
 import "./GetInvolved.css";
@@ -32,8 +32,8 @@ const icons = {
   donation: (
     <svg viewBox="0 0 120 100" className="card-icon" aria-hidden="true">
       <rect x="30" y="35" width="60" height="45" rx="4" fill="#e8f5e9" stroke="#2d6a4f" strokeWidth="2" />
-      <text x="60" y="62" textAnchor="middle" fontSize="10" fill="#2d6a4f" fontWeight="bold">
-        DONATIONS
+      <text x="60" y="62" textAnchor="middle" fontSize="8" fill="#2d6a4f" fontWeight="bold">
+        DONATE
       </text>
       <rect x="42" y="20" width="20" height="14" rx="2" fill="#d4a017" />
       <rect x="58" y="15" width="24" height="16" rx="2" fill="#40916c" />
@@ -55,7 +55,56 @@ export default function GetInvolved() {
   
   // Donation Modal state
   const [isDonationModalOpen, setIsDonationModalOpen] = useState(false);
-  const [isCopied, setIsCopied] = useState({ account: false, ifsc: false });
+  const [isCopied, setIsCopied] = useState({ account: false, ifsc: false, customer: false });
+  const timeoutsRef = useRef({});
+
+  useEffect(() => {
+    return () => {
+      // Clean up all active clipboard timeouts on unmount
+      Object.values(timeoutsRef.current).forEach(clearTimeout);
+    };
+  }, []);
+
+  const copyToClipboard = async (text, field) => {
+    // Clear any existing timeout for this specific field
+    if (timeoutsRef.current[field]) {
+      clearTimeout(timeoutsRef.current[field]);
+    }
+
+    let success = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        success = true;
+      } catch (err) {
+        console.error("Clipboard API copy failed:", err);
+      }
+    }
+
+    // Fallback if browser doesn't support clipboard API or is in non-secure context
+    if (!success) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.opacity = "0";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        success = document.execCommand("copy");
+      } catch (err) {
+        console.error("Fallback execCommand copy failed:", err);
+      }
+      document.body.removeChild(textArea);
+    }
+
+    if (success) {
+      setIsCopied((c) => ({ ...c, [field]: true }));
+      timeoutsRef.current[field] = setTimeout(() => {
+        setIsCopied((c) => ({ ...c, [field]: false }));
+      }, 2000);
+    }
+  };
 
   useEffect(() => {
     api
@@ -257,20 +306,16 @@ export default function GetInvolved() {
                 </div>
                 <div className="detail-row">
                   <span className="detail-label">BANK NAME</span>
-                  <span className="detail-value">State Bank of India (SBI)</span>
+                  <span className="detail-value">Axis Bank</span>
                 </div>
                 <div className="detail-row">
                   <span className="detail-label">ACCOUNT NUMBER</span>
                   <div className="detail-copy-wrap">
-                    <span className="detail-value text-mono">39201920192</span>
+                    <span className="detail-value text-mono">925010042921878</span>
                     <button 
                       type="button" 
                       className={`copy-btn ${isCopied.account ? "copied" : ""}`}
-                      onClick={() => {
-                        navigator.clipboard.writeText("39201920192");
-                        setIsCopied(c => ({ ...c, account: true }));
-                        setTimeout(() => setIsCopied(c => ({ ...c, account: false })), 2000);
-                      }}
+                      onClick={() => copyToClipboard("925010042921878", "account")}
                     >
                       {isCopied.account ? "Copied!" : "Copy"}
                     </button>
@@ -279,48 +324,28 @@ export default function GetInvolved() {
                 <div className="detail-row">
                   <span className="detail-label">IFSC CODE</span>
                   <div className="detail-copy-wrap">
-                    <span className="detail-value text-mono">SBIN0001234</span>
+                    <span className="detail-value text-mono">UTIB0004993</span>
                     <button 
                       type="button" 
                       className={`copy-btn ${isCopied.ifsc ? "copied" : ""}`}
-                      onClick={() => {
-                        navigator.clipboard.writeText("SBIN0001234");
-                        setIsCopied(c => ({ ...c, ifsc: true }));
-                        setTimeout(() => setIsCopied(c => ({ ...c, ifsc: false })), 2000);
-                      }}
+                      onClick={() => copyToClipboard("UTIB0004993", "ifsc")}
                     >
                       {isCopied.ifsc ? "Copied!" : "Copy"}
                     </button>
                   </div>
                 </div>
-              </div>
-
-              <div className="upi-details-box">
-                <h3>UPI Quick Transfer</h3>
-                <div className="upi-qr-placeholder">
-                  <div className="qr-box-mock">
-                    <svg viewBox="0 0 100 100" className="mock-qr-svg">
-                      <rect x="10" y="10" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="4" />
-                      <rect x="15" y="15" width="10" height="10" fill="currentColor" />
-                      <rect x="70" y="10" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="4" />
-                      <rect x="75" y="15" width="10" height="10" fill="currentColor" />
-                      <rect x="10" y="70" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="4" />
-                      <rect x="15" y="75" width="10" height="10" fill="currentColor" />
-                      <rect x="40" y="20" width="6" height="12" fill="currentColor" />
-                      <rect x="50" y="15" width="8" height="6" fill="currentColor" />
-                      <rect x="42" y="38" width="12" height="6" fill="currentColor" />
-                      <rect x="25" y="45" width="6" height="18" fill="currentColor" />
-                      <rect x="55" y="55" width="20" height="6" fill="currentColor" />
-                      <rect x="65" y="45" width="6" height="20" fill="currentColor" />
-                      <rect x="45" y="75" width="18" height="6" fill="currentColor" />
-                      <rect x="75" y="75" width="10" height="10" fill="currentColor" />
-                    </svg>
-                    <span className="qr-scan-label">Scan QR to Pay</span>
+                <div className="detail-row">
+                  <span className="detail-label">CUSTOMER ID</span>
+                  <div className="detail-copy-wrap">
+                    <span className="detail-value text-mono">977467813</span>
+                    <button 
+                      type="button" 
+                      className={`copy-btn ${isCopied.customer ? "copied" : ""}`}
+                      onClick={() => copyToClipboard("977467813", "customer")}
+                    >
+                      {isCopied.customer ? "Copied!" : "Copy"}
+                    </button>
                   </div>
-                </div>
-                <div className="upi-id-wrap">
-                  <span className="upi-label">UPI ID:</span>
-                  <span className="upi-value text-mono">umangharmony@sbi</span>
                 </div>
               </div>
             </div>
